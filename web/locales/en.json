@@ -775,6 +775,7 @@
     "backToList": "My pets",
     "addTitle": "Add pet",
     "editTitle": "Edit pet",
+    "editIdentityAria": "Editing {name}",
     "addHint": "After you save, add photos in the gallery and pick one as the profile photo.",
     "name": "Name",
     "species": "Species",

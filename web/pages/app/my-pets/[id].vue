@@ -114,12 +114,58 @@ const greetingRegenerateEnabled = computed(
   () => runtimeConfig.public.greetingRegenerateEnabled === true,
 )
 
-const selectedSpeciesSlug = computed(() => {
+const selectedSpecies = computed(() => {
   const id = speciesId.value
   if (id === null) {
-    return 'cat'
+    return localPet.value?.species ?? null
   }
-  return speciesOptions.value.find((s) => s.id === id)?.slug ?? 'cat'
+  return (
+    speciesOptions.value.find((s) => s.id === id) ??
+    localPet.value?.species ??
+    null
+  )
+})
+
+const selectedBreed = computed(() => {
+  const id = breedId.value
+  if (id === null) {
+    return null
+  }
+  return breeds.value.find((b) => b.id === id) ?? localPet.value?.breed ?? null
+})
+
+const identityDisplayName = computed(() => {
+  const typed = name.value.trim()
+  if (typed) {
+    return typed
+  }
+  return localPet.value?.name?.trim() || t('myPets.editTitle')
+})
+
+const identityMeta = computed(() => {
+  const speciesLabel = selectedSpecies.value?.label
+  const breedLabel = selectedBreed.value?.label
+  if (speciesLabel && breedLabel) {
+    return `${speciesLabel} · ${breedLabel}`
+  }
+  return speciesLabel || breedLabel || ''
+})
+
+/** Live form fields + saved avatar for the edit header chip. */
+const identityPet = computed<Pet | null>(() => {
+  if (!localPet.value || !selectedSpecies.value) {
+    return localPet.value
+  }
+  return {
+    ...localPet.value,
+    name: identityDisplayName.value,
+    species: selectedSpecies.value,
+    breed: selectedBreed.value,
+  }
+})
+
+const selectedSpeciesSlug = computed(() => {
+  return selectedSpecies.value?.slug ?? localPet.value?.species.slug ?? 'cat'
 })
 
 function formatOptionalNumber(value: number | null | undefined): string {
@@ -438,12 +484,33 @@ async function confirmDelete() {
       </NuxtLink>
     </div>
 
-    <h1 class="ui-page-title flex flex-wrap items-center gap-2">
-      <span>{{ $t('myPets.editTitle') }}</span>
-      <PetVirtualBadge :enabled="virtualLifeEnabled" />
-    </h1>
-
     <p v-if="isLoading" class="ui-page-subtitle mt-2">{{ $t('common.loading') }}</p>
+
+    <header
+      v-else
+      class="ui-pet-edit-identity"
+      :aria-label="$t('myPets.editIdentityAria', { name: identityDisplayName })"
+    >
+      <PetAvatar
+        :pet="identityPet"
+        :species-slug="selectedSpeciesSlug"
+        size="lg"
+      />
+      <div class="ui-pet-edit-identity-text">
+        <p class="ui-overline">{{ $t('myPets.editTitle') }}</p>
+        <h1 class="ui-pet-edit-identity-name">
+          <span class="truncate">{{ identityDisplayName }}</span>
+          <PetVirtualBadge :enabled="virtualLifeEnabled" />
+        </h1>
+        <p
+          v-if="identityMeta"
+          class="ui-pet-edit-identity-meta"
+          :title="identityMeta"
+        >
+          {{ identityMeta }}
+        </p>
+      </div>
+    </header>
 
     <p
       v-if="formError"
@@ -460,7 +527,7 @@ async function confirmDelete() {
     </p>
 
     <template v-if="!isLoading">
-      <nav class="ui-tabs mt-6" :aria-label="$t('myPets.editTitle')">
+      <nav class="ui-tabs mt-4" :aria-label="$t('myPets.editTitle')">
         <button
           v-for="tab in PET_EDIT_TABS"
           :key="tab"

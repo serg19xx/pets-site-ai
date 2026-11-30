@@ -16,9 +16,10 @@
 5. Не тегай админов без причины. Не копируй один и тот же текст в 10 групп за час.
 6. Не обещай готовый «лучший pet social» и не обещай деньги за тесты.
 
-## Пост #1 — мягкий + понятная ценность (копировать в FB-группы)
+## Пост для FB-групп (один вариант — копировать)
 
-Люди должны за 10 секунд понять: **что это**, **чем отличается**, **что им с этого**. Роль тестёра — в конце.
+Люди должны за 10 секунд понять: **что это**, **чем отличается**, **что им с этого**. Роль тестёра — в конце.  
+К посту можно прикрепить [`marketing/beta-collage-square.png`](./marketing/beta-collage-square.png). Ссылка — в **первом комментарии**.
 
 ### FR (Montreal / QC — основной)
 
@@ -72,62 +73,6 @@ Invite: https://pb.websmith-shop.com/invite
 (Simple path: create account → add your pet → browse gallery → try a “hello” if you like → Feedback in the app)
 ```
 
-## Пост #3 — полный (для коллажа): ценность → отличие → что делать
-
-Один блок: скопировать целиком. Картинка: square collage.
-
-```
-—— FR ——
-
-Bonjour — je construis Pet Friends, un petit club pour propriétaires d’animaux (Montréal / QC).
-
-Pourquoi ça existe
-Beaucoup de sites montrent des photos. Ici, l’idée est que votre animal a une petite vie sur le site avec vous : profil, voix, rencontres légères — pour le plaisir des propriétaires.
-
-Ce que vous y trouvez
-• Galerie d’animaux du club
-• Profil de chaque animal (photos, infos)
-• Courts « bonjours » entre animaux (personnalité numérique — pas un chat pour humains)
-• Fil d’actus de la communauté
-• Petites annonces (achat / vente / services)
-
-Pourquoi on vous écrit
-Ce n’est pas un produit fini. On ouvre quelques places pour des propriétaires qui veulent l’essayer et dire ce qui est utile, confus, ou manquant. Votre retour aide vraiment.
-
-Invite : https://pb.websmith-shop.com/invite
-
-—— EN ——
-
-Hi — I’m building Pet Friends, a small club for pet owners (Montreal / QC).
-
-Why it exists
-Lots of sites show photos. Here the idea is that your pet has a little life on the site with you: profile, voice, light “meetups” — for owners to enjoy.
-
-What you’ll find
-• Club animal gallery
-• Each pet’s profile (photos, details)
-• Short pet-to-pet “hellos” (digital personality — not a chatbot for humans)
-• Community feed
-• Classifieds (buy / sell / services)
-
-Why we’re posting
-Not a finished product. A few spots for owners who’ll try it and say what’s useful, confusing, or missing. That feedback really helps.
-
-Invite: https://pb.websmith-shop.com/invite
-```
-
-## Пост #2 — короче (если группа строгая) — всё равно с крючком
-
-### FR
-```
-Petit club pour propriétaires (Montréal/QC) : galerie d’animaux avec une voix, « bonjours » entre animaux, fil et annonces. Bêta — on cherche quelques personnes pour essayer et dire ce qui marche. Lien en commentaire.
-```
-
-### EN
-```
-Small pet-owners club (Montreal/QC): animal gallery with a voice, pet-to-pet hellos, feed & classifieds. Soft beta — looking for a few people to try it and say what works. Link in comments.
-```
-
 ## Где искать группы (Montreal / QC)
 
 В Facebook Search:
@@ -146,23 +91,40 @@ Reddit (мягче, часто нужен коммент без ссылки с�
 
 Instagram: Stories + пост с коллажом; в bio можно `/invite`.
 
-## Трекер постов
+## Трекер постов (обязательно — одна строка на группу)
 
-| Date | Channel | Group / page | Post # | Status | Notes |
-|------|---------|--------------|--------|--------|-------|
-| 12-08-2026 | FB | ~30 pet groups (MTL / QC / mixed) | 3 FR+EN | posted | Коллаж + один блок (ссылка + FR + EN). 13-08: пока тишина — проверить, не в pending у модераторов |
-|      | IG      | own profile  | collage| todo   |       |
+Иначе через день не вспомнишь, где **Declined**, а где живой пост.
 
-Статусы: `todo` · `posted` · `removed` · `banned_risk` (правила запрещают — не трогать)
+**Как вести (2 минуты после каждой группы):**
+1. Сразу после «Опубликовать» — новая строка: имя группы + `pending`.
+2. Через день (или когда придёт уведомление) — зайди в группу → **⋯ → Your content / Votre contenu** → поставь `approved` / `declined` / `removed`.
+3. Reminder через 2–3 недели — **только** строки со статусом `approved`.
+
+| Date | Group (точное имя) | Members ~ | Status | Check date | Notes |
+|------|--------------------|-----------|--------|------------|-------|
+| 07-09-2026 | Chiens du Québec | 183K | declined | 07-09 | Your content → Declined; не репостить |
+| 12-08-2026 | *(старый раунд ~30 групп — разобрать поимённо)* | | mixed | 13-08 | Было «posted» пачкой; дописать имена при проверке |
+|      | | | todo | | IG own profile |
+
+**Статусы:**
+- `todo` — ещё не постил  
+- `pending` — в очереди на модерацию  
+- `approved` — видно в Discussion, можно later soft reminder  
+- `declined` — отклонили; **не** слать тот же пост снова  
+- `removed` — опубликовали, потом сняли  
+- `banned_risk` — в правилах явный запрет self-promo; не трогать  
+
+Копию той же таблицы удобно держать в **Google Sheet / Numbers** на телефоне — быстрее править с телефона, чем в git. В репо можно потом синхронизировать итог.
 
 ## План на сейчас
 
 См. полный чеклист каналов (соцсети + офлайн): [`beta-recruitment-plan.md`](./beta-recruitment-plan.md).
 
 1. [x] Найти живые FB-группы MTL/QC
-2. [x] Разослать пост #3 (~30 групп) + коллаж
-3. [ ] 2–3 дня: смотреть комменты / удаления модераторами, не дублировать те же группы
-4. [ ] Не раньше чем через 2–3 недели — мягкий reminder только в группах, где пост живой и был интерес
-5. [ ] Instagram: свой профиль + Stories (коллаж)
-6. [ ] Личные сообщения 10 знакомым хозяевам (P0 вне FB)
-7. [ ] Привести demo-контент на проде в порядок (см. [`demo-showcase-content.md`](./demo-showcase-content.md))
+2. [x] Разослать первый раунд (~30 групп) + коллаж
+3. [ ] **Разнести старый раунд по строкам** (имя группы → pending/approved/declined через Your content)
+4. [ ] 2–3 дня: не дублировать те же группы; новые — только с записью в трекер
+5. [ ] Не раньше чем через 2–3 недели — soft reminder **только `approved`**
+6. [ ] Instagram: свой профиль + Stories (коллаж)
+7. [ ] Личные сообщения 10 знакомым хозяевам (P0 вне FB)
+8. [ ] Demo-контент на проде (см. [`demo-showcase-content.md`](./demo-showcase-content.md))

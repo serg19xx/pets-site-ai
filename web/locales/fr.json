@@ -774,6 +774,7 @@
     "backToList": "Mes animaux",
     "addTitle": "Ajouter un animal",
     "editTitle": "Modifier l'animal",
+    "editIdentityAria": "Modification de {name}",
     "addHint": "Après l'enregistrement, ajoutez des photos dans la galerie et choisissez celle du profil.",
     "name": "Nom",
     "species": "Espèce",

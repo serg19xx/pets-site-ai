@@ -1563,6 +1563,27 @@
     @apply h-10 w-10 shrink-0;
   }
 
+  /* Sticky identity chip on pet edit — stays visible across tabs while scrolling */
+  .ui-pet-edit-identity {
+    @apply sticky top-16 z-30 mt-3 flex items-center gap-3 border border-(--ui-border)
+           bg-(--ui-surface)/95 p-3 shadow-sm backdrop-blur;
+    border-radius: var(--radius-card);
+  }
+
+  .ui-pet-edit-identity-text {
+    @apply min-w-0 flex-1;
+  }
+
+  .ui-pet-edit-identity-name {
+    @apply mt-0.5 flex min-w-0 items-center gap-2 text-xl font-semibold tracking-tight
+           text-(--ui-text);
+    font-family: var(--font-display);
+  }
+
+  .ui-pet-edit-identity-meta {
+    @apply mt-0.5 truncate text-sm text-(--ui-text-muted);
+  }
+
   .ui-pet-avatar-md {
     @apply h-12 w-12 shrink-0;
   }
