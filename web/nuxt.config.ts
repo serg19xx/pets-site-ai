@@ -22,6 +22,15 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap',
         },
       ],
+      // Apply theme before paint (default light). Mirrors web/lib/color-theme.ts.
+      script: [
+        {
+          key: 'pets-color-theme-boot',
+          innerHTML:
+            "(function(){try{var k='pets_color_theme';var p=localStorage.getItem(k)||'light';if(p!=='light'&&p!=='dark'&&p!=='system')p='light';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();",
+          tagPosition: 'head',
+        },
+      ],
     },
   },
   telemetry: false,
@@ -81,8 +90,6 @@ export default defineNuxtConfig({
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? '',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
-      /** Default header logo: `wide` (horizontal) or `circle`. Override with `?brand=wide|circle`. */
-      brandLogo: process.env.NUXT_PUBLIC_BRAND_LOGO ?? 'wide',
       adminUrl: process.env.NUXT_PUBLIC_ADMIN_URL ?? 'http://localhost:3001',
       /** Show Regenerate greeting button. Off by default (OpenAI cost). */
       greetingRegenerateEnabled:

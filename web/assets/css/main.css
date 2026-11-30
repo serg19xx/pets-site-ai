@@ -2,9 +2,11 @@
 @import './tokens.css';
 @import './components.css';
 
+/* Class-based dark: driven by html.dark from the theme switcher (not OS alone). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   body {
-    @apply m-0 min-h-dvh bg-[var(--ui-surface-muted)] font-sans text-[var(--ui-text)] antialiased
-           dark:bg-stone-950 dark:text-stone-100;
+    @apply m-0 min-h-dvh bg-(--ui-surface-muted) font-sans text-(--ui-text) antialiased;
   }
 }

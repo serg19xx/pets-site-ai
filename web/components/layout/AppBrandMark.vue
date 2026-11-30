@@ -1,25 +1,24 @@
 <script setup lang="ts">
+import { BRAND_LOGO_SRC } from '~/lib/brand-logo'
+
 const { t } = useI18n()
-const { variant, src, toggleVariant } = useBrandLogo()
+const localePath = useLocalePath()
 </script>
 
 <template>
-  <button
-    type="button"
+  <NuxtLink
+    :to="localePath('/feed')"
     class="ui-brand-mark-btn"
-    :title="t('common.brandLogoSwitch')"
-    :aria-label="t('common.brandLogoSwitch')"
-    @click="toggleVariant"
+    :aria-label="t('common.brand')"
   >
     <img
-      :src="src"
+      :src="BRAND_LOGO_SRC"
       :alt="t('common.brand')"
-      class="ui-brand-mark"
-      :class="variant === 'circle' ? 'ui-brand-mark--circle' : 'ui-brand-mark--wide'"
-      width="160"
-      height="88"
+      class="ui-brand-mark ui-brand-mark--circle"
+      width="48"
+      height="48"
       decoding="async"
       fetchpriority="high"
     />
-  </button>
+  </NuxtLink>
 </template>

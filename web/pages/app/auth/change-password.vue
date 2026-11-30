@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import AuthPasswordInput from '~/components/auth/AuthPasswordInput.vue'
 import { ApiError, changePassword } from '~/lib/auth-api'
 import { useAuthStore } from '~/stores/auth'
 
 definePageMeta({
-  layout: 'app',
+  /** Minimal chrome — auth middleware blocks other /app routes until password is changed. */
+  layout: 'auth-gate',
   middleware: 'auth',
 })
 
@@ -69,7 +71,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section class="mx-auto max-w-md">
+  <section class="ui-auth-shell">
     <NuxtLink
       v-if="!auth.mustChangePassword"
       :to="localePath('/app/profile')"
@@ -78,12 +80,12 @@ async function handleSubmit() {
       {{ $t('auth.backToProfile') }}
     </NuxtLink>
 
-    <div class="ui-card-lg">
-      <h1 class="ui-page-title">{{ $t('auth.changePasswordTitle') }}</h1>
-      <p v-if="auth.mustChangePassword" class="ui-alert-warning mt-2">
+    <div class="ui-auth-card" :class="{ 'mt-3': !auth.mustChangePassword }">
+      <h1 class="ui-auth-title">{{ $t('auth.changePasswordTitle') }}</h1>
+      <p v-if="auth.mustChangePassword" class="ui-alert-warning mt-3">
         {{ $t('auth.mustChangeHint') }}
       </p>
-      <p v-else class="ui-page-subtitle mt-1">
+      <p v-else class="ui-auth-subtitle">
         {{ $t('auth.changePasswordHint') }}
       </p>
 
@@ -94,40 +96,43 @@ async function handleSubmit() {
         {{ successMessage }}
       </p>
 
-      <form class="ui-form mt-6" @submit.prevent="handleSubmit">
-        <label v-if="!auth.mustChangePassword" class="ui-field">
-          {{ $t('auth.currentPassword') }}
-          <input
+      <form class="mt-6 space-y-4" @submit.prevent="handleSubmit">
+        <div v-if="!auth.mustChangePassword">
+          <label class="ui-label-spaced" for="current-password">
+            {{ $t('auth.currentPassword') }}
+          </label>
+          <AuthPasswordInput
+            id="current-password"
             v-model="currentPassword"
-            type="password"
-            required
             autocomplete="current-password"
-            class="ui-input"
-          />
-        </label>
-        <label class="ui-field">
-          {{ $t('auth.newPassword') }}
-          <input
-            v-model="newPassword"
-            type="password"
             required
-            minlength="8"
+          />
+        </div>
+        <div>
+          <label class="ui-label-spaced" for="new-password">
+            {{ $t('auth.newPassword') }}
+          </label>
+          <AuthPasswordInput
+            id="new-password"
+            v-model="newPassword"
             autocomplete="new-password"
-            class="ui-input"
+            :minlength="8"
+            required
           />
           <span class="ui-hint mt-1 block">{{ $t('auth.passwordMinHint') }}</span>
-        </label>
-        <label class="ui-field">
-          {{ $t('auth.confirmPassword') }}
-          <input
+        </div>
+        <div>
+          <label class="ui-label-spaced" for="confirm-password">
+            {{ $t('auth.confirmPassword') }}
+          </label>
+          <AuthPasswordInput
+            id="confirm-password"
             v-model="confirmPassword"
-            type="password"
-            required
-            minlength="8"
             autocomplete="new-password"
-            class="ui-input"
+            :minlength="8"
+            required
           />
-        </label>
+        </div>
         <button
           type="submit"
           :disabled="isSubmitting"

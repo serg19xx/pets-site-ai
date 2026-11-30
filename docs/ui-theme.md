@@ -54,7 +54,11 @@ tokens.css  →  components.css (.ui-*)  →  Vue pages / components
 
 Tune date vs select height on iPhone by adjusting `--ui-control-min-height` (and date WebKit rules in `components.css`). See also [mobile-date-input.md](./mobile-date-input.md).
 
-Dark mode overrides surface/text/border under `.dark` in `tokens.css`.
+Dark mode is **class-based** (`html.dark` in `tokens.css`). The header
+`ThemeSwitcher` cycles light → dark → system (default **light** — better fit
+for the warm clay brand). `web/plugins/theme.client.ts` applies the class;
+Tailwind `dark:` uses `@custom-variant` in `main.css`. Auth screens use
+`.ui-auth-*` soft clay cards.
 
 ## Class cheat sheet
 

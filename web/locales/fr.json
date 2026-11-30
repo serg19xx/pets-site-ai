@@ -18,7 +18,6 @@
     "brand": "Pet Friends",
     "brandPet": "Pet",
     "brandFriends": "Friends",
-    "brandLogoSwitch": "Changer le style du logo",
     "back": "← Retour",
     "optional": "Facultatif",
     "loading": "Chargement…",
@@ -33,6 +32,12 @@
     "hiddenFromOthers": " · Masqué pour les autres",
     "serverError": "Impossible de joindre le serveur. L'API est-elle démarrée?",
     "saveError": "Impossible d'enregistrer."
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "switch": "Thème : {mode}. Cliquez pour changer."
   },
   "gender": {
     "male": "Homme",
@@ -589,6 +594,9 @@
     "signOut": "Se déconnecter",
     "email": "Courriel",
     "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié?",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "signingIn": "Connexion…",
     "backToGallery": "Retour à la galerie",
     "createAccount": "Créer un compte",
@@ -598,7 +606,7 @@
     "registerTitle": "Créer votre compte",
     "resetTitle": "Réinitialiser le mot de passe",
     "registerHint": "Nous envoyons un mot de passe temporaire et un lien de vérification. Vérifiez d'abord, puis connectez-vous — changez ensuite votre mot de passe.",
-    "resetHint": "Nous enverrons un nouveau mot de passe temporaire. Vous devrez le changer après connexion.",
+    "resetHint": "Entrez le courriel de votre compte. Nous enverrons un mot de passe temporaire — connectez-vous avec, puis choisissez-en un nouveau.",
     "creatingAccount": "Création du compte…",
     "sendingReset": "Envoi…",
     "sendReset": "Envoyer un mot de passe temporaire",
@@ -611,6 +619,7 @@
     "changePasswordTitle": "Changer le mot de passe",
     "backToProfile": "← Retour au profil",
     "mustChangeHint": "Vous êtes déjà connecté avec le mot de passe temporaire. Choisissez un nouveau mot de passe ci-dessous — inutile de ressaisir le temporaire.",
+    "mustChangeMenuHint": "Définissez un nouveau mot de passe avant d'ouvrir les pages du compte.",
     "changePasswordHint": "Entrez votre mot de passe actuel et choisissez-en un nouveau.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",

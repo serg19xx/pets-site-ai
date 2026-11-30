@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AuthPasswordInput from '~/components/auth/AuthPasswordInput.vue'
+import AppBrandMark from '~/components/layout/AppBrandMark.vue'
 import { ApiError, loginUser } from '~/lib/auth-api'
 import { resolveSameOriginRedirect } from '~/lib/same-origin-redirect'
 import { useAuthStore } from '~/stores/auth'
@@ -31,6 +33,15 @@ const redirectTarget = computed(() =>
     typeof route.query.redirect === 'string' ? route.query.redirect : null,
   ),
 )
+
+const resetPath = computed(() => {
+  const query: Record<string, string> = { mode: 'reset' }
+  const trimmed = email.value.trim()
+  if (trimmed) {
+    query.email = trimmed
+  }
+  return { path: localePath('/app/auth'), query }
+})
 
 onMounted(() => {
   if (route.query.signout === '1') {
@@ -79,89 +90,108 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section class="mx-auto max-w-md">
-    <h1 class="ui-page-title">{{ $t('auth.loginTitle') }}</h1>
-    <p class="ui-page-subtitle mt-1">
-      {{ $t('auth.loginSubtitle') }}
-    </p>
+  <section class="ui-auth-shell">
+    <div class="ui-auth-card">
+      <div class="ui-auth-hero">
+        <div class="ui-auth-hero-mark">
+          <AppBrandMark />
+        </div>
+        <div>
+          <h1 class="ui-auth-title">{{ $t('auth.loginTitle') }}</h1>
+          <p class="ui-auth-subtitle">
+            {{ $t('auth.loginSubtitle') }}
+          </p>
+        </div>
+      </div>
 
-    <div
-      v-if="isReady && auth.isAuthenticated"
-      class="ui-card-muted mt-4"
-    >
-      <p class="ui-body">
-        {{ $t('auth.signedInAs', { name: auth.displayName }) }}
-      </p>
-      <div class="mt-3 flex flex-wrap gap-2">
-        <NuxtLink
-          :to="localePath('/feed')"
-          class="ui-btn-primary ui-btn-sm"
+      <div
+        v-if="isReady && auth.isAuthenticated"
+        class="ui-card-muted"
+      >
+        <p class="ui-body">
+          {{ $t('auth.signedInAs', { name: auth.displayName }) }}
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <NuxtLink
+            :to="localePath('/feed')"
+            class="ui-btn-primary ui-btn-sm"
+          >
+            {{ $t('auth.goToGallery') }}
+          </NuxtLink>
+          <button
+            type="button"
+            class="ui-btn-secondary ui-btn-sm"
+            @click="signOutOnPage"
+          >
+            {{ $t('auth.signOut') }}
+          </button>
+        </div>
+      </div>
+
+      <form
+        v-else-if="isReady"
+        class="space-y-4"
+        @submit.prevent="handleSubmit"
+      >
+        <div>
+          <label for="email" class="ui-label-spaced">{{ $t('auth.email') }}</label>
+          <input
+            id="email"
+            v-model="email"
+            type="email"
+            autocomplete="email"
+            required
+            class="ui-input"
+          />
+        </div>
+
+        <div>
+          <div class="ui-auth-label-row">
+            <label for="password" class="ui-label">{{ $t('auth.password') }}</label>
+            <NuxtLink
+              :to="resetPath"
+              class="ui-auth-forgot"
+            >
+              {{ $t('auth.forgotPassword') }}
+            </NuxtLink>
+          </div>
+          <AuthPasswordInput
+            id="password"
+            v-model="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p
+          v-if="formError"
+          class="ui-alert-error"
+          role="alert"
         >
-          {{ $t('auth.goToGallery') }}
-        </NuxtLink>
+          {{ formError }}
+        </p>
+
         <button
-          type="button"
-          class="ui-btn-secondary ui-btn-sm"
-          @click="signOutOnPage"
+          type="submit"
+          class="ui-btn-primary ui-btn-lg ui-btn-block"
+          :disabled="isSubmitting"
         >
-          {{ $t('auth.signOut') }}
+          {{ isSubmitting ? $t('auth.signingIn') : $t('auth.logIn') }}
         </button>
-      </div>
-    </div>
+      </form>
 
-    <form v-else-if="isReady" class="mt-6 space-y-4" @submit.prevent="handleSubmit">
-      <div>
-        <label for="email" class="ui-label-spaced">{{ $t('auth.email') }}</label>
-        <input
-          id="email"
-          v-model="email"
-          type="email"
-          autocomplete="email"
-          required
-          class="ui-input"
-        />
-      </div>
-
-      <div>
-        <label for="password" class="ui-label-spaced">{{ $t('auth.password') }}</label>
-        <input
-          id="password"
-          v-model="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          class="ui-input"
-        />
-      </div>
-
-      <p
-        v-if="formError"
-        class="ui-alert-error"
-        role="alert"
-      >
-        {{ formError }}
+      <p class="ui-auth-footer">
+        <NuxtLink :to="localePath('/feed')" class="ui-link">
+          {{ $t('auth.backToGallery') }}
+        </NuxtLink>
+        <span class="ui-auth-divider" aria-hidden="true">·</span>
+        <NuxtLink
+          :to="localePath('/app/auth?mode=register')"
+          class="ui-link"
+        >
+          {{ $t('auth.createAccount') }}
+        </NuxtLink>
       </p>
-
-      <button
-        type="submit"
-        class="ui-btn-primary ui-btn-lg ui-btn-block"
-        :disabled="isSubmitting"
-      >
-        {{ isSubmitting ? $t('auth.signingIn') : $t('auth.logIn') }}
-      </button>
-    </form>
-
-    <p class="ui-text-center-muted mt-4">
-      <NuxtLink :to="localePath('/feed')" class="ui-link">
-        {{ $t('auth.backToGallery') }}
-      </NuxtLink>
-      <span class="mx-2">·</span>
-      <NuxtLink
-        :to="localePath('/app/auth?mode=register')"
-        class="ui-link"
-      >
-        {{ $t('auth.createAccount') }}
-      </NuxtLink>
-    </p>
+    </div>
   </section>
 </template>

@@ -200,104 +200,120 @@ watch(isOpen, (open) => {
     <div
       v-show="isOpen"
       ref="menuRef"
-      class="ui-menu ui-header-user-menu fixed z-100 w-48"
+      class="ui-menu ui-header-user-menu fixed z-[200] w-48"
       :style="menuPosition"
       role="menu"
     >
-      <NuxtLink
-        :to="localePath('/app/profile')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.user" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.profile') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/friends')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.users" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.friends') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/my-pets')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.pets" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.myPets') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/my-posts')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.posts" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.myPosts') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/my-listings')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.store" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.myListings') }}
-        <span
-          v-if="hasUnreadInquiries"
-          class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs font-semibold text-white"
+      <template v-if="auth.mustChangePassword">
+        <p class="px-3 py-2 text-xs leading-snug text-(--ui-text-muted)" role="note">
+          {{ t('auth.mustChangeMenuHint') }}
+        </p>
+        <NuxtLink
+          :to="localePath('/app/auth/change-password')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
         >
-          {{ unreadInquiryCount }}
-        </span>
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/notifications')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.notifications" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.notifications') }}
-        <span
-          v-if="unreadNotificationCount > 0"
-          class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs font-semibold text-white"
+          <Icon :icon="UI_ACTION_ICONS.reset" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.changePasswordTitle') }}
+        </NuxtLink>
+      </template>
+      <template v-else>
+        <NuxtLink
+          :to="localePath('/app/profile')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
         >
-          {{ unreadNotificationCount }}
-        </span>
-      </NuxtLink>
-      <NuxtLink
-        v-if="auth.user?.isBetaTester && !auth.user?.isAdmin"
-        :to="localePath('/app/feedback')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.feedback" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.feedback') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/saved')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.bookmark" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.saved') }}
-      </NuxtLink>
-      <NuxtLink
-        :to="localePath('/app/liked-pets')"
-        class="ui-menu-item"
-        role="menuitem"
-        @click="closeMenu"
-      >
-        <Icon :icon="UI_ACTION_ICONS.heart" class="ui-icon-sm" aria-hidden="true" />
-        {{ t('auth.likedPets') }}
-      </NuxtLink>
+          <Icon :icon="UI_ACTION_ICONS.user" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.profile') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/friends')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.users" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.friends') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/my-pets')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.pets" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.myPets') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/my-posts')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.posts" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.myPosts') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/my-listings')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.store" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.myListings') }}
+          <span
+            v-if="hasUnreadInquiries"
+            class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs font-semibold text-white"
+          >
+            {{ unreadInquiryCount }}
+          </span>
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/notifications')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.notifications" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.notifications') }}
+          <span
+            v-if="unreadNotificationCount > 0"
+            class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs font-semibold text-white"
+          >
+            {{ unreadNotificationCount }}
+          </span>
+        </NuxtLink>
+        <NuxtLink
+          v-if="auth.user?.isBetaTester && !auth.user?.isAdmin"
+          :to="localePath('/app/feedback')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.feedback" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.feedback') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/saved')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.bookmark" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.saved') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app/liked-pets')"
+          class="ui-menu-item"
+          role="menuitem"
+          @click="closeMenu"
+        >
+          <Icon :icon="UI_ACTION_ICONS.heart" class="ui-icon-sm" aria-hidden="true" />
+          {{ t('auth.likedPets') }}
+        </NuxtLink>
+      </template>
       <button
         type="button"
         class="ui-menu-item ui-menu-item-danger w-full border-t border-(--ui-border)"

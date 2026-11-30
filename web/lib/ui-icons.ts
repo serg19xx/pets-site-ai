@@ -39,4 +39,9 @@ export const UI_ACTION_ICONS = {
   message: 'lucide:message-circle',
   notifications: 'lucide:bell',
   feedback: 'lucide:megaphone',
+  eye: 'lucide:eye',
+  eyeOff: 'lucide:eye-off',
+  sun: 'lucide:sun',
+  moon: 'lucide:moon',
+  monitor: 'lucide:monitor',
 } as const

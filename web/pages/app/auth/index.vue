@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
+import AppBrandMark from '~/components/layout/AppBrandMark.vue'
 import { ApiError, forgotPassword, registerUser } from '~/lib/auth-api'
 import { USER_GENDERS, type UserGender } from '~/types/user'
 import { useEnumLabels } from '~/composables/useEnumLabels'
@@ -20,7 +21,7 @@ const router = useRouter()
 
 const tabs = computed(() => [
   { mode: 'register' as const, label: t('auth.signUp') },
-  { mode: 'reset' as const, label: t('auth.passwordTab') },
+  { mode: 'reset' as const, label: t('auth.forgotPassword') },
 ])
 
 const mode = computed<AuthMode>(() => {
@@ -40,15 +41,30 @@ const gender = ref<UserGender>('prefer_not_to_say')
 const dateOfBirth = ref('')
 const phone = ref('')
 
+watch(
+  () => route.query.email,
+  (value) => {
+    if (typeof value === 'string' && value.trim() && !email.value) {
+      email.value = value.trim()
+    }
+  },
+  { immediate: true },
+)
+
 function setMode(next: AuthMode) {
   registerSuccess.value = ''
   resetMessage.value = ''
   formError.value = ''
   const invite =
     typeof route.query.invite === 'string' ? route.query.invite : undefined
+  const emailQ = email.value.trim() || undefined
   void router.replace({
     path: localePath('/app/auth'),
-    query: { mode: next, ...(invite ? { invite } : {}) },
+    query: {
+      mode: next,
+      ...(invite ? { invite } : {}),
+      ...(emailQ ? { email: emailQ } : {}),
+    },
   })
 }
 
@@ -105,10 +121,14 @@ async function handleReset() {
 const heading = computed(() =>
   mode.value === 'register' ? t('auth.registerTitle') : t('auth.resetTitle'),
 )
+
+const subtitle = computed(() =>
+  mode.value === 'register' ? t('auth.registerHint') : t('auth.resetHint'),
+)
 </script>
 
 <template>
-  <section class="mx-auto max-w-md">
+  <section class="ui-auth-shell">
     <NuxtLink
       :to="localePath('/feed')"
       class="ui-link-back"
@@ -116,8 +136,25 @@ const heading = computed(() =>
       {{ $t('common.back') }}
     </NuxtLink>
 
-    <div class="ui-card-lg">
-      <nav class="ui-tabs" aria-label="Authentication">
+    <div class="ui-auth-card mt-3">
+      <div class="ui-auth-hero">
+        <div class="ui-auth-hero-mark">
+          <AppBrandMark />
+        </div>
+        <div>
+          <h1 class="ui-auth-title">{{ heading }}</h1>
+          <p class="ui-auth-subtitle">
+            {{ subtitle }}
+            <template v-if="mode === 'register'">
+              <NuxtLink :to="localePath('/login')" class="ui-link">
+                {{ $t('auth.logIn') }}
+              </NuxtLink>
+            </template>
+          </p>
+        </div>
+      </div>
+
+      <nav class="ui-tabs mb-5" aria-label="Authentication">
         <button
           v-for="tab in tabs"
           :key="tab.mode"
@@ -130,23 +167,16 @@ const heading = computed(() =>
         </button>
       </nav>
 
-      <h1 class="ui-page-title">{{ heading }}</h1>
-      <p v-if="mode === 'register'" class="ui-page-subtitle mt-1">
-        {{ $t('auth.registerHint') }}
-        <NuxtLink :to="localePath('/login')" class="ui-link">
-          {{ $t('auth.logIn') }}
-        </NuxtLink>
-      </p>
       <p
         v-if="mode === 'register' && betaInvite"
-        class="mt-3 rounded-(--radius-control) border border-(--ui-border) bg-(--ui-surface-inset) px-3 py-2 text-sm text-stone-800 dark:text-stone-200"
+        class="mb-4 rounded-(--radius-control) border border-(--ui-border) bg-(--ui-surface-inset) px-3 py-2 text-sm text-(--ui-text)"
       >
         {{ $t('invite.registerBanner') }}
       </p>
 
       <p
         v-if="registerSuccess"
-        class="ui-alert-success mt-4"
+        class="ui-alert-success mb-4"
         role="status"
       >
         {{ registerSuccess }}
@@ -154,7 +184,7 @@ const heading = computed(() =>
 
       <p
         v-if="formError"
-        class="ui-alert-error mt-4"
+        class="ui-alert-error mb-4"
         role="alert"
       >
         {{ formError }}
@@ -162,7 +192,7 @@ const heading = computed(() =>
 
       <form
         v-if="mode === 'register'"
-        class="mt-6 space-y-4"
+        class="space-y-4"
         @submit.prevent="handleRegister"
       >
         <label class="ui-field">
@@ -240,12 +270,9 @@ const heading = computed(() =>
 
       <form
         v-else
-        class="mt-6 space-y-4"
+        class="space-y-4"
         @submit.prevent="handleReset"
       >
-        <p class="ui-body">
-          {{ $t('auth.resetHint') }}
-        </p>
         <p
           v-if="resetMessage"
           class="ui-alert-success"
@@ -272,7 +299,7 @@ const heading = computed(() =>
         </button>
       </form>
 
-      <p class="ui-text-center-muted mt-4">
+      <p class="ui-auth-footer">
         {{ $t('auth.alreadyHaveAccount') }}
         <NuxtLink :to="localePath('/login')" class="ui-link">
           {{ $t('auth.logIn') }}

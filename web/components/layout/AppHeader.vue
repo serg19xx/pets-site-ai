@@ -2,6 +2,7 @@
 import AppBrandMark from '~/components/layout/AppBrandMark.vue'
 import HeaderAuth from '~/components/layout/HeaderAuth.vue'
 import LanguageSwitcher from '~/components/layout/LanguageSwitcher.vue'
+import ThemeSwitcher from '~/components/layout/ThemeSwitcher.vue'
 
 const localePath = useLocalePath()
 </script>
@@ -22,6 +23,7 @@ const localePath = useLocalePath()
 
       <div class="flex-1" />
 
+      <ThemeSwitcher />
       <LanguageSwitcher />
       <HeaderAuth />
     </div>

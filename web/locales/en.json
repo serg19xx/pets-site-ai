@@ -18,7 +18,6 @@
     "brand": "Pet Friends",
     "brandPet": "Pet",
     "brandFriends": "Friends",
-    "brandLogoSwitch": "Switch logo style",
     "back": "← Back",
     "optional": "Optional",
     "loading": "Loading…",
@@ -33,6 +32,12 @@
     "hiddenFromOthers": " · Hidden from others",
     "serverError": "Could not reach the server. Is the API running?",
     "saveError": "Could not save."
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "switch": "Color theme: {mode}. Click to change."
   },
   "gender": {
     "male": "Male",
@@ -590,6 +595,9 @@
     "signOut": "Sign out",
     "email": "Email",
     "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "signingIn": "Signing in…",
     "backToGallery": "Back to gallery",
     "createAccount": "Create account",
@@ -599,7 +607,7 @@
     "registerTitle": "Create your account",
     "resetTitle": "Reset password",
     "registerHint": "We email a temporary password and a verification link. Verify first, then log in — then change your password.",
-    "resetHint": "We will email a new temporary password. You must change it after signing in.",
+    "resetHint": "Enter the email for your account. We will send a temporary password — sign in with it, then choose a new one.",
     "creatingAccount": "Creating account…",
     "sendingReset": "Sending…",
     "sendReset": "Send temporary password",
@@ -612,6 +620,7 @@
     "changePasswordTitle": "Change password",
     "backToProfile": "← Back to profile",
     "mustChangeHint": "You already signed in with the temporary password. Choose a new password below — you do not need to enter the temporary one again.",
+    "mustChangeMenuHint": "Set a new password before opening your account pages.",
     "changePasswordHint": "Enter your current password and choose a new one.",
     "currentPassword": "Current password",
     "newPassword": "New password",

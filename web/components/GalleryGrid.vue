@@ -25,7 +25,10 @@ const { isAuthenticated, accessToken } = storeToRefs(auth)
 /** Guests see the count only; members can toggle. */
 const canLike = computed(() => Boolean(accessToken.value) && isAuthenticated.value)
 
-/** Soft cartoon plate colors — cycle by pet id (warm pastels, not one purple theme). */
+/**
+ * Soft cartoon plate colors for the media area only — keep warm pastels in both
+ * themes so photos/illustrations stay playful; card chrome uses dark surface tokens.
+ */
 const GALLERY_PLATES = [
   '#FFE4CC',
   '#DFF3E4',
@@ -334,7 +337,10 @@ watch(
                 <span>{{ animal.name }}</span>
                 <PetVirtualBadge :enabled="animal.virtualLifeEnabled" />
               </h2>
-              <p class="ui-gallery-card-meta">
+              <p
+                class="ui-gallery-card-meta"
+                :title="speciesSubtitle(animal)"
+              >
                 {{ speciesSubtitle(animal) }}
               </p>
             </div>
