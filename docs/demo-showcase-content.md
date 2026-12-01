@@ -10,6 +10,7 @@ Makes the public site look like a real soft launch before (and while) real teste
 - **2–5 demo owners** is enough; more starts to feel fake.
 - Visitors see nicknames / pet names — not `@petsbook.local` — but copy, avatars, and posts must still look human.
 - **Local/dev:** keep demo logins for manual testing. **Production visitors** never need those passwords.
+- Demo owners are **not** founding beta testers (`is_beta_tester = false`) — they must not fill `/invite` capacity or the admin Testers list (see migration `056_demo_users_not_beta_testers.sql`).
 - **Remove** keyboard-mash titles, empty posts, broken covers, and leftover `Seed Pet %` noise. Personal throwaway accounts that look broken should be cleaned in the app or SQL (not left above the showcase).
 
 ## What migration 049 does

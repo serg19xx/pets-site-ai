@@ -26,8 +26,8 @@ WITH inserted_users AS (
       '1992-04-12',
       'maria.catlover@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     ),
@@ -38,8 +38,8 @@ WITH inserted_users AS (
       '1988-09-03',
       'alex.paws@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     )
@@ -48,8 +48,8 @@ WITH inserted_users AS (
     full_name = EXCLUDED.full_name,
     nickname = EXCLUDED.nickname,
     email_verified_at = COALESCE(users.email_verified_at, EXCLUDED.email_verified_at),
-    is_beta_tester = TRUE,
-    beta_terms_accepted_at = COALESCE(users.beta_terms_accepted_at, EXCLUDED.beta_terms_accepted_at),
+    is_beta_tester = FALSE,
+    beta_terms_accepted_at = NULL,
     updated_at = NOW()
   RETURNING id, email
 ),

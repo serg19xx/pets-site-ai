@@ -53,8 +53,8 @@ WITH inserted_users AS (
       '1991-05-18',
       'camille.bergeron@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     ),
@@ -65,8 +65,8 @@ WITH inserted_users AS (
       '1987-09-02',
       'julien.moreau@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     ),
@@ -77,8 +77,8 @@ WITH inserted_users AS (
       '1994-01-22',
       'sophie.chen@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     ),
@@ -89,8 +89,8 @@ WITH inserted_users AS (
       '1989-11-07',
       'nadia.tremblay@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     ),
@@ -101,8 +101,8 @@ WITH inserted_users AS (
       '1990-03-30',
       'omar.hassan@petsbook.local',
       NOW(),
-      TRUE,
-      NOW(),
+      FALSE,
+      NULL,
       TRUE,
       TRUE
     )
@@ -111,8 +111,8 @@ WITH inserted_users AS (
     full_name = EXCLUDED.full_name,
     nickname = EXCLUDED.nickname,
     email_verified_at = COALESCE(users.email_verified_at, EXCLUDED.email_verified_at),
-    is_beta_tester = TRUE,
-    beta_terms_accepted_at = COALESCE(users.beta_terms_accepted_at, EXCLUDED.beta_terms_accepted_at),
+    is_beta_tester = FALSE,
+    beta_terms_accepted_at = NULL,
     updated_at = NOW()
   RETURNING id, email
 )
